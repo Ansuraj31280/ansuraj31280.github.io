@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sophia Watson · Engineering Portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio website with a dark header showing a copper microstrip filter drawing, a photo slot, project cards linking to GitHub repositories, and a cover letter section. It reads like a student's online résumé or GitHub Pages profile site.">
+<meta name="description" content="Engineering portfolio of Sophia Watson: RF filter design, analog electronics, computational physics and numerical methods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <nav class="nav">
+    <a class="brand" href="#">Sophia Watson</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#cover-letter">Cover letter</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="intro">
+      <!--
+        YOUR PHOTO
+        Upload a square-ish photo to the images folder and name it photo.jpg.
+        It appears here automatically. Until then a placeholder is shown.
+      -->
+      <figure class="photo" id="photo-box">
+        <img src="images/photo.jpg" alt="Photo of Sophia Watson" id="photo" onerror="this.parentNode.classList.add('empty')">
+        <figcaption>Your photo goes here<br><small>images/photo.jpg</small></figcaption>
+      </figure>
+      <div>
+        <h1>Sophia Watson</h1>
+        <p class="lede">Engineering student at the University of Central Oklahoma. I design and build hardware, from milled microstrip filters measured on a network analyzer to analog control circuits, and I use computation to understand the physics underneath.</p>
+        <p class="cta">
+          <a class="btn" href="#projects">See my projects</a>
+          <a class="btn ghost" href="https://github.com/sophia-watson">GitHub profile</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Drawing of the 2.4 GHz edge-coupled filter layout (decorative) -->
+    <svg class="board" viewBox="0 0 900 230" role="img" aria-label="Drawing of an edge-coupled microstrip bandpass filter">
+      <defs>
+        <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f2a878"/><stop offset="1" stop-color="#c76a36"/>
+        </linearGradient>
+        <linearGradient id="au" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4d77a"/><stop offset="1" stop-color="#b98a2c"/>
+        </linearGradient>
+      </defs>
+      <rect x="40" y="18" width="820" height="194" rx="6" fill="#ece4d6"/>
+      <rect x="40" y="200" width="820" height="12" rx="3" fill="#cfc4b0"/>
+      <g fill="url(#cu)">
+        <rect x="40"  y="168" width="60"  height="16"/>
+        <rect x="100" y="168" width="185" height="14"/>
+        <rect x="100" y="148" width="370" height="14"/>
+        <rect x="285" y="121" width="370" height="14"/>
+        <rect x="470" y="94"  width="370" height="14"/>
+        <rect x="655" y="74"  width="185" height="14"/>
+        <rect x="800" y="58"  width="60"  height="16"/>
+        <rect x="826" y="58"  width="14"  height="30"/>
+      </g>
+      <rect x="4"   y="160" width="40" height="32" rx="3" fill="url(#au)"/>
+      <rect x="856" y="50"  width="40" height="32" rx="3" fill="url(#au)"/>
+      <g class="lbl">
+        <text x="100" y="44">2.4 GHz · 3rd-order Chebyshev · RO4350B</text>
+        <text x="100" y="66" class="dim">four coupled sections, λg/4 each</text>
+      </g>
+    </svg>
+  </section>
+</header>
+
+<main>
+  <section class="band" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Each card links to the full repository on GitHub, with code, data and write-ups.</p>
+
+      <div class="grid">
+        <article class="card">
+          <img src="images/bandpass-filter.jpg" alt="Two milled microstrip filter boards with SMA connectors, labelled 4350B and 4003C" loading="lazy">
+          <div class="body">
+            <h3><a href="https://github.com/sophia-watson/2.4-GHz-Chebyshev-Bandpass-Filter">2.4 GHz Chebyshev Bandpass Filter</a></h3>
+            <p>An edge-coupled microstrip filter designed from first principles, laid out on two Rogers substrates, milled in-house on a Makera Carvera Air and measured on a vector network analyzer. The RO4003C board centered within 1% of 2.4 GHz and both met the return-loss spec. Python scripts generate the Gerbers directly from the design equations.</p>
+            <ul class="tags"><li>RF / microwave</li><li>Python</li><li>PCB milling</li><li>VNA</li></ul>
+            <a class="more" href="https://github.com/sophia-watson/2.4-GHz-Chebyshev-Bandpass-Filter">View repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/line-following-car.jpg" alt="Breadboarded line-following robot car with yellow wheels and many jumper wires" loading="lazy">
+          <div class="body">
+            <h3><a href="https://github.com/sophia-watson/Line-Following-Car">Line-Following Car</a></h3>
+            <p>An autonomous robot car that follows a line using only analog electronics. A 555 timer acts as a push-button latch, two optical sensors feed an LM393 comparator, and transistor drivers steer by running each wheel independently. Sensor noise and motor imbalance were solved through calibration and testing.</p>
+            <ul class="tags"><li>Analog circuits</li><li>555 timer</li><li>Comparators</li></ul>
+            <a class="more" href="https://github.com/sophia-watson/Line-Following-Car">View repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/diamond-bands.svg" alt="Electronic band structure of diamond, valence bands in copper and conduction bands in blue" loading="lazy">
+          <div class="body">
+            <h3><a href="https://github.com/sophia-watson/Computational-Solid-State-Physics">Computational Solid State Physics</a></h3>
+            <p>Density functional theory calculations of crystalline diamond with Quantum ESPRESSO, run on an HPC cluster through SLURM: structure relaxation, a self-consistent field run and a band structure calculation, with a Python script that plots the bands shown here.</p>
+            <ul class="tags"><li>DFT</li><li>Quantum ESPRESSO</li><li>HPC</li><li>Python</li></ul>
+            <a class="more" href="https://github.com/sophia-watson/Computational-Solid-State-Physics">View repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <svg class="art" viewBox="0 0 600 400" role="img" aria-label="A matrix split into lower and upper triangular factors">
+            <rect width="600" height="400" fill="#16181c"/>
+            <g font-family="Archivo, sans-serif" font-size="64" fill="#e9e4dc" text-anchor="middle">
+              <text x="110" y="222">A</text><text x="200" y="222">=</text>
+            </g>
+            <g fill="#d9824a">
+              <path d="M250 120 v160 h160 z" opacity=".9"/>
+            </g>
+            <g fill="#5fb2c4">
+              <path d="M430 120 h160 v160 z" opacity=".9" transform="translate(-20 0)"/>
+            </g>
+            <g font-family="Archivo, sans-serif" font-size="40" fill="#16181c" font-weight="700">
+              <text x="270" y="265">L</text><text x="535" y="160">U</text>
+            </g>
+          </svg>
+          <div class="body">
+            <h3><a href="https://github.com/sophia-watson/capacity-planning-lu-factorization">Capacity Planning with LU Factorization</a></h3>
+            <p>A model of a three-workstation production line that finds the bottleneck across five demand scenarios. The system of equations is solved with LU decomposition in Python and NumPy, so one factorization serves every scenario.</p>
+            <ul class="tags"><li>Numerical methods</li><li>NumPy</li><li>Jupyter</li></ul>
+            <a class="more" href="https://github.com/sophia-watson/capacity-planning-lu-factorization">View repository</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="all"><a href="https://github.com/sophia-watson?tab=repositories">All repositories on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="band letter-band" id="cover-letter">
+    <div class="wrap narrow">
+      <h2>Cover letter</h2>
+
+      <!--
+        YOUR COVER LETTER, two options (you can use both):
+        1. Replace the placeholder paragraphs below with your own text.
+        2. Upload a PDF named cover-letter.pdf to the main folder of the repository.
+           A "Download PDF" button then appears here automatically.
+      -->
+      <p class="pdf" id="pdf" hidden><a class="btn" href="cover-letter.pdf">Download cover letter (PDF)</a></p>
+
+      <div class="letter placeholder">
+        <p class="note">Placeholder text. Replace these paragraphs in index.html with your own cover letter.</p>
+        <p>Dear Hiring Manager,</p>
+        <p>Write your opening paragraph here: the position or program you are applying to, and one sentence on why you are a strong fit.</p>
+        <p>Use the middle paragraphs to connect your experience to the role. The projects above are good material, such as designing, milling and measuring the 2.4 GHz filter, or building a fully analog line-following car.</p>
+        <p>Close by thanking the reader and saying how they can reach you.</p>
+        <p>Sincerely,<br>Sophia Watson</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap narrow">
+      <h2>Contact</h2>
+      <p>The best way to see my work is on <a href="https://github.com/sophia-watson">GitHub (sophia-watson)</a>.</p>
+      <!-- To add an email or LinkedIn, remove the arrows around the next line and fill it in:
+      <p>Email: <a href="mailto:you@example.com">you@example.com</a> · <a href="https://www.linkedin.com/in/your-name">LinkedIn</a></p>
+      -->
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© <span id="yr">2026</span> Sophia Watson · Built with plain HTML and CSS, hosted on GitHub Pages</p>
+</footer>
+
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Show the PDF button only when cover-letter.pdf has been uploaded.
+  fetch('cover-letter.pdf', { method: 'HEAD' })
+    .then(r => { if (r.ok) document.getElementById('pdf').hidden = false; })
+    .catch(() => {});
+  const img = document.getElementById('photo');
+  if (img.complete && !img.naturalWidth) img.parentNode.classList.add('empty');
+}
+</script>
+</body>
+</html>
