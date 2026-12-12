@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sophia Watson · Engineering Portfolio</title>
-<meta name="claude:search" content="A personal engineering portfolio website with a dark header showing a copper microstrip filter drawing, a photo slot, project cards linking to GitHub repositories, and a cover letter section. It reads like a student's online résumé or GitHub Pages profile site.">
+<meta name="claude:search" content="A personal engineering portfolio website with a dark header holding a photo slot and introduction, followed by project cards linking to GitHub repositories and a contact section. It reads like a student's online résumé or GitHub Pages profile site.">
 <meta name="description" content="Engineering portfolio of Sophia Watson: RF filter design, analog electronics, computational physics and numerical methods.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,6 @@
     <a class="brand" href="#">Sophia Watson</a>
     <div class="links">
       <a href="#projects">Projects</a>
-      <a href="#cover-letter">Cover letter</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -44,35 +43,6 @@
       </div>
     </div>
 
-    <!-- Drawing of the 2.4 GHz edge-coupled filter layout (decorative) -->
-    <svg class="board" viewBox="0 0 900 230" role="img" aria-label="Drawing of an edge-coupled microstrip bandpass filter">
-      <defs>
-        <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f2a878"/><stop offset="1" stop-color="#c76a36"/>
-        </linearGradient>
-        <linearGradient id="au" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f4d77a"/><stop offset="1" stop-color="#b98a2c"/>
-        </linearGradient>
-      </defs>
-      <rect x="40" y="18" width="820" height="194" rx="6" fill="#ece4d6"/>
-      <rect x="40" y="200" width="820" height="12" rx="3" fill="#cfc4b0"/>
-      <g fill="url(#cu)">
-        <rect x="40"  y="168" width="60"  height="16"/>
-        <rect x="100" y="168" width="185" height="14"/>
-        <rect x="100" y="148" width="370" height="14"/>
-        <rect x="285" y="121" width="370" height="14"/>
-        <rect x="470" y="94"  width="370" height="14"/>
-        <rect x="655" y="74"  width="185" height="14"/>
-        <rect x="800" y="58"  width="60"  height="16"/>
-        <rect x="826" y="58"  width="14"  height="30"/>
-      </g>
-      <rect x="4"   y="160" width="40" height="32" rx="3" fill="url(#au)"/>
-      <rect x="856" y="50"  width="40" height="32" rx="3" fill="url(#au)"/>
-      <g class="lbl">
-        <text x="100" y="44">2.4 GHz · 3rd-order Chebyshev · RO4350B</text>
-        <text x="100" y="66" class="dim">four coupled sections, λg/4 each</text>
-      </g>
-    </svg>
   </section>
 </header>
 
@@ -142,29 +112,6 @@
     </div>
   </section>
 
-  <section class="band letter-band" id="cover-letter">
-    <div class="wrap narrow">
-      <h2>Cover letter</h2>
-
-      <!--
-        YOUR COVER LETTER, two options (you can use both):
-        1. Replace the placeholder paragraphs below with your own text.
-        2. Upload a PDF named cover-letter.pdf to the main folder of the repository.
-           A "Download PDF" button then appears here automatically.
-      -->
-      <p class="pdf" id="pdf" hidden><a class="btn" href="cover-letter.pdf">Download cover letter (PDF)</a></p>
-
-      <div class="letter placeholder">
-        <p class="note">Placeholder text. Replace these paragraphs in index.html with your own cover letter.</p>
-        <p>Dear Hiring Manager,</p>
-        <p>Write your opening paragraph here: the position or program you are applying to, and one sentence on why you are a strong fit.</p>
-        <p>Use the middle paragraphs to connect your experience to the role. The projects above are good material, such as designing, milling and measuring the 2.4 GHz filter, or building a fully analog line-following car.</p>
-        <p>Close by thanking the reader and saying how they can reach you.</p>
-        <p>Sincerely,<br>Sophia Watson</p>
-      </div>
-    </div>
-  </section>
-
   <section class="band" id="contact">
     <div class="wrap narrow">
       <h2>Contact</h2>
@@ -183,10 +130,6 @@
 <script>
 {
   document.getElementById('yr').textContent = new Date().getFullYear();
-  // Show the PDF button only when cover-letter.pdf has been uploaded.
-  fetch('cover-letter.pdf', { method: 'HEAD' })
-    .then(r => { if (r.ok) document.getElementById('pdf').hidden = false; })
-    .catch(() => {});
   const img = document.getElementById('photo');
   if (img.complete && !img.naturalWidth) img.parentNode.classList.add('empty');
 }
