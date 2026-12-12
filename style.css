@@ -7,7 +7,7 @@
 */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#DBBFFD,#DBBFFD);
+  --bg:light-dark(#DBBFFD,#121417);
   --ink:light-dark(#1b1d21,#ece8e2);
   --muted:light-dark(#555a63,#a9a49c);
   --card:light-dark(#ffffff,#1b1e22);
