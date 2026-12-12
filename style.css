@@ -7,12 +7,12 @@
 */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#DBBFFD,#DBBFFD);
+  --bg:light-dark(#f7f7f1,#f7f7f1);
   --ink:light-dark(#1b1d21,#ece8e2);
   --muted:light-dark(#555a63,#a9a49c);
-  --card:light-dark(#ffffff,#1b1e22);
+  --card:light-dark(#C48C2F,#C48C2F);
   --line:light-dark(#e3e0da,#2b2f35);
-  --bench:#17191d;
+  --bench:#470415;
   --copper:#d9824a;
   --copper-ink:light-dark(#a9531f,#eb9a63);
   --sub:#ece4d6;
